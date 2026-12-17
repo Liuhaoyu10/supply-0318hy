@@ -7,7 +7,7 @@
 window.CONFIG = {
   "start": "2026-12-18",
   "end": "2027-03-30",
-  "endpoint": ""
+  "endpoint": "https://script.google.com/macros/s/AKfycbxDIzOKGAjYG6R4MjHTwuHObMGjLIcwlddXchUgwpNAqo4sk_vHsDMO9zRgrAl4BjMd/exec"
 };
 
 window.DAYS = {
