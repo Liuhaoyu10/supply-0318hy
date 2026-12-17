@@ -1,0 +1,9 @@
+# 只上傳網站需要的檔案，其他都留在電腦上
+/*
+!/.gitignore
+!/index.html
+!/style.css
+!/app.js
+!/content.js
+!/camo.svg
+!/photos/

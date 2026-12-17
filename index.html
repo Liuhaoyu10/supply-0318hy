@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>靖芸寶貝的補給站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-tag">OPERATION · 回家</div>
+    <h1>靖芸寶貝的補給站</h1>
+    <p class="hero-sub" id="heroSub">皓宇每天從前線寄一份補給給妳</p>
+
+    <div class="countdown">
+      <div class="countdown-label" id="cdLabel">距離皓宇回家還有</div>
+      <div class="countdown-num"><span id="cdNum">--</span><small>天</small></div>
+    </div>
+
+    <div class="march">
+      <div class="march-track">
+        <div class="march-fill" id="marchFill"></div>
+        <div class="march-soldier" id="marchSoldier">🪖</div>
+      </div>
+      <div class="march-ends"><span>12/18 入營</span><span id="marchPct">0%</span><span>🏠 回家</span></div>
+    </div>
+  </header>
+
+  <main id="board" class="board" aria-label="每日補給"></main>
+
+  <footer class="foot">
+    <p>每天台北時間 00:00 解密一封 · 寫給前線的回信皓宇都會收到 📮</p>
+  </footer>
+
+  <!-- 每日信件 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="letter" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+      <button class="letter-close" data-close aria-label="關閉">✕</button>
+      <div class="letter-head">
+        <div class="letter-meta" id="lMeta"></div>
+        <h2 id="lTitle"></h2>
+      </div>
+
+      <div class="gift" id="lGift" hidden>
+        <div class="gift-emoji" id="lGiftEmoji"></div>
+        <div class="gift-text" id="lGiftText"></div>
+      </div>
+      <div class="letter-body" id="lBody"></div>
+      <div class="letter-sign">— 前線的皓宇</div>
+
+      <div class="giftbox-wrap" id="lBoxWrap" hidden>
+        <button type="button" class="giftbox" id="lBox" aria-label="拆開禮物">
+          <span class="gb-lid"></span>
+          <span class="gb-body"></span>
+        </button>
+        <div class="gb-hint" id="lBoxHint">點一下，拆開禮物 🎁</div>
+        <div class="invite" id="lInvite" hidden>
+          <div class="inv-to" id="invTo"></div>
+          <div class="inv-kicker" id="invKicker">INVITATION</div>
+          <div class="inv-title" id="invTitle"></div>
+          <div class="inv-sub" id="invSub"></div>
+          <div class="inv-divider">✦ ✦ ✦</div>
+          <div class="inv-lines" id="invLines"></div>
+          <div class="inv-from" id="invFrom"></div>
+        </div>
+      </div>
+      <div class="letter-photos" id="lPhotos"></div>
+
+      <section class="mission">
+        <div class="mission-head">🎯 今日任務</div>
+        <p id="lTask"></p>
+        <label class="mission-check">
+          <input type="checkbox" id="lTaskDone">
+          <span>任務完成，報告長官！</span>
+        </label>
+        <div class="stamp" id="lStamp" hidden>任務達成</div>
+      </section>
+
+      <section class="reply">
+        <div class="reply-head">✍️ 回信給前線</div>
+        <div class="moods" id="lMoods" role="radiogroup" aria-label="今天的心情"></div>
+        <textarea id="lReply" rows="4" maxlength="1500" placeholder="寫點什麼給皓宇吧，他放假就會看到～"></textarea>
+        <button class="btn" id="lSend">寄出 📮</button>
+        <div class="reply-status" id="lStatus" role="status"></div>
+        <div class="reply-history" id="lHistory"></div>
+      </section>
+    </article>
+  </div>
+
+  <!-- 皓宇的收信模式 -->
+  <div class="modal" id="hq" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="letter hq" role="dialog" aria-modal="true" aria-labelledby="hqTitle">
+      <button class="letter-close" data-close aria-label="關閉">✕</button>
+      <h2 id="hqTitle">📬 指揮部收信區</h2>
+      <form id="hqForm" class="hq-form">
+        <input type="password" id="hqKey" placeholder="輸入收信密碼" autocomplete="current-password" required>
+        <button class="btn" type="submit">開啟信箱</button>
+      </form>
+      <div class="reply-status" id="hqStatus" role="status"></div>
+      <div id="hqList" class="hq-list"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
